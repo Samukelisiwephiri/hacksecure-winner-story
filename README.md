@@ -1,6 +1,6 @@
 # HackSecure Winner Story
 
-please help me create a full stack application about my expirience of a hackathon i won https://www.cybersecurityindaba.africa/hacksecure/, explaining the haackathon first where it was held and absa being one of the sponsors. then explaining the full hackathon expirience for me adding the pictures i  will add shortly the project repo and deployed link
+a full stack application about my expirience of a hackathon i won https://www.cybersecurityindaba.africa/hacksecure/, explanation of the haackathon, where it was held and absa being one of the sponsors.
 
 This project was built with [Lovable](https://lovable.dev).
 
