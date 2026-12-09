@@ -28,6 +28,7 @@ const timeline = [
   { tag: "Phase 02", title: "Two weeks of workshops", body: "Pre-hackathon training on cybersecurity fundamentals, ethical hacking and secure coding sharpened the toolkit before the clock started." },
   { tag: "Day 1 · 27 Oct", title: "Kickoff & build", body: "Teams formed, the challenge was announced, and we went heads-down — building, testing and checking in with mentors through the day." },
   { tag: "Day 2 · 28 Oct", title: "Submit, pitch, win", body: "Final submission, a pitch in front of the judges, and then prize giving — where our project was announced as the winner." },
+  { tag: "Phase 03", title: "Post-hackathon", body: "Winning opened the door to mentorship and incubation opportunities to take the solution further." },
 ];
 
 const sponsors = ["Absa", "UJ SciiS", "SANReN", "City of Tshwane", "CyberM8", "Geekulcha"];
@@ -102,7 +103,7 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-20">
           <p className="font-mono text-xs uppercase tracking-widest text-primary">02 / My experience</p>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">From kickoff to trophy</h2>
-          <ol className="mt-12 grid gap-px bg-border md:grid-cols-4">
+          <ol className="mt-12 grid gap-px bg-border sm:grid-cols-2 lg:grid-cols-5">
             {timeline.map((t) => (
               <li key={t.title} className="bg-card p-6">
                 <p className="font-mono text-xs text-primary">{t.tag}</p>
