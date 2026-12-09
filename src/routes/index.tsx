@@ -164,12 +164,7 @@ function Index() {
             </div>
           </div>
 
-          <div className="mt-16 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-center">
-            <div className="grid grid-cols-3 gap-3">
-              {day2Photos.map((p) => (
-                <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
-              ))}
-            </div>
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center">
             <div>
               <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 2 · The exhibition floor</p>
               <h3 className="mt-3 font-display text-3xl sm:text-4xl">We walked the exhibition tables.</h3>
@@ -184,6 +179,11 @@ function Index() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {day2Photos.map((p) => (
+                <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+              ))}
             </div>
           </div>
         </div>
