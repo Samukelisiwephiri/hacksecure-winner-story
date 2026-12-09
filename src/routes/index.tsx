@@ -13,6 +13,9 @@ import pitchVideo from "@/assets/presentation_pitch.mp4.asset.json";
 import winnersGroup from "@/assets/winners_group_photo.png.asset.json";
 import winnersFirst from "@/assets/winners_first_place.png.asset.json";
 import winnersTeams from "@/assets/winners_teams_together.webp.asset.json";
+import deskPrizes from "@/assets/lecturer_desk_prizes.png.asset.json";
+import campusBoard from "@/assets/campus_first_place_board.png.asset.json";
+import campusBoardSolo from "@/assets/campus_board_solo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -252,6 +255,40 @@ function Index() {
                 </div>
                 <p className="mt-2 font-mono text-xs text-muted-foreground">
                   First place — the award board, and both winning teams on stage at the prize giving
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 3 · Back on campus</p>
+            <h3 className="mt-3 font-display text-3xl sm:text-4xl">We took the cheque to our lecturer.</h3>
+            <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+              <div className="space-y-4 text-muted-foreground">
+                <p>
+                  The following day we went back on campus and took the cheque to our Embedded Systems lecturer.
+                  Before the hackathon we had told him we were off to a cybersecurity event — one we ourselves had
+                  doubts about — and he was the one who encouraged us to go.
+                </p>
+                <p>
+                  So telling him we had won was a moment on its own. Laying the board and the prizes out on his desk
+                  and seeing his reaction made the whole thing real: the hours on the floor outside the hacking room
+                  had actually paid off.
+                </p>
+                <p className="border-l-2 border-primary bg-background p-5 font-mono text-sm text-foreground">
+                  He told us to go. We went — and came back with the cheque.
+                </p>
+              </div>
+              <div>
+                <div className="space-y-3">
+                  <img src={deskPrizes.url} alt="The HackSecure 2026 first-place award board and the prize haul — the Absa tumbler, the pen, the packaged t-shirt and the brochure — laid out on a desk in the lecturer's office" loading="lazy" className="aspect-[16/9] w-full border border-border object-cover" />
+                  <div className="grid grid-cols-2 gap-3">
+                    <img src={campusBoard.url} alt="Two of us holding the HackSecure 2026 first-place board outside the Dinokeng building at Tshwane University of Technology" loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+                    <img src={campusBoardSolo.url} alt="One of us standing on the campus brick paving in front of the hedge, holding the first-place board" loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+                  </div>
+                </div>
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  The cheque and the prize haul on his desk, then the board back on campus at Tshwane University of Technology
                 </p>
               </div>
             </div>
