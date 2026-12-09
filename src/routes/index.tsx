@@ -4,6 +4,9 @@ import day1b from "@/assets/day1_quiet_corner.jpg.asset.json";
 import day1c from "@/assets/day1_partner_building.jpg.asset.json";
 import collage from "@/assets/hackathon_collage.jpg.asset.json";
 import poster from "@/assets/hacksecure_event_poster.png.asset.json";
+import day2Entrance from "@/assets/day2_galleria_entrance.png.asset.json";
+import day2Banner from "@/assets/day2_absa_banner.png.asset.json";
+import day2Panel from "@/assets/day2_absa_panel.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -35,6 +38,19 @@ const day1Photos = [
   { src: day1a.url, alt: "Coding on a laptop in a quiet spot outside the main hacking room" },
   { src: day1b.url, alt: "Me and my partner sitting on the floor against the wall, laptops open" },
   { src: day1c.url, alt: "My partner building on his laptop in the corridor" },
+];
+
+const day2Photos = [
+  { src: day2Entrance.url, alt: "The Galleria conference and events venue entrance, with Absa flags outside" },
+  { src: day2Banner.url, alt: "Absa 'Your story matters' pull-up banner beside the exhibition rooms" },
+  { src: day2Panel.url, alt: "Panel discussion on the Absa 'Your story matters' stage" },
+];
+
+const day2Swag = [
+  "Absa printed container cup",
+  "Laptop stand",
+  "Pen",
+  "Absa financial guidance book",
 ];
 
 const timeline = [
@@ -145,6 +161,29 @@ function Index() {
               {day1Photos.map((p) => (
                 <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
               ))}
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+            <div className="grid grid-cols-3 gap-3">
+              {day2Photos.map((p) => (
+                <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+              ))}
+            </div>
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 2 · The exhibition floor</p>
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl">We walked the exhibition tables.</h3>
+              <p className="mt-4 text-muted-foreground">
+                On the second day we went around the exhibition tables to find out more about the companies exhibiting — what they actually work on and what they look for. Some of them even had gift bags for us, and <strong className="text-foreground">Absa</strong> gave us one of the best.
+              </p>
+              <ul className="mt-6 space-y-2 border-l-2 border-primary bg-background p-5 font-mono text-sm">
+                {day2Swag.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <span className="text-primary">●</span>
+                    <span className="text-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>
