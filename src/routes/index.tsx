@@ -7,6 +7,9 @@ import poster from "@/assets/hacksecure_event_poster.png.asset.json";
 import day2Entrance from "@/assets/day2_galleria_entrance.png.asset.json";
 import day2Banner from "@/assets/day2_absa_banner.png.asset.json";
 import day2Panel from "@/assets/day2_absa_panel.png.asset.json";
+import pitchLectern from "@/assets/presentation_lectern.png.asset.json";
+import pitchSpeaking from "@/assets/presentation_speaking.png.asset.json";
+import pitchVideo from "@/assets/presentation_pitch.mp4.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -44,6 +47,11 @@ const day2Photos = [
   { src: day2Entrance.url, alt: "The Galleria conference and events venue entrance, with Absa flags outside" },
   { src: day2Banner.url, alt: "Absa 'Your story matters' pull-up banner beside the exhibition rooms" },
   { src: day2Panel.url, alt: "Panel discussion on the Absa 'Your story matters' stage" },
+];
+
+const pitchPhotos = [
+  { src: pitchLectern.url, alt: "Our pitch in progress: one of us presenting from the lectern with the laptop while the other stands by the slide reading 'A valid Modbus command can still be unauthorised'" },
+  { src: pitchSpeaking.url, alt: "The other one of us speaking into the microphone during the pitch, with the same slide behind us" },
 ];
 
 const day2Swag = [
@@ -184,6 +192,39 @@ function Index() {
               {day2Photos.map((p) => (
                 <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
               ))}
+            </div>
+          </div>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 2 · The pitch</p>
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl">We were last on the list.</h3>
+              <p className="mt-4 text-muted-foreground">
+                Our group was the last one called up to present. Waiting was the hard part — the more teams that went ahead of us, the more nervous we got. But when it was finally our turn we told the story properly: the problem first, then the solution.
+              </p>
+              <p className="mt-4 text-muted-foreground">
+                Before we knew it the time keeper announced that time was up and we weren't done — but the judges had already got the problem and the solution.
+              </p>
+            </div>
+            <div>
+              <div className="grid grid-cols-2 gap-3">
+                {pitchPhotos.map((p) => (
+                  <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+                ))}
+              </div>
+              <figure className="mt-3">
+                <video
+                  src={pitchVideo.url}
+                  poster={pitchLectern.url}
+                  controls
+                  playsInline
+                  preload="none"
+                  className="aspect-[9/16] max-h-[520px] w-full max-w-sm border border-border bg-black object-cover"
+                />
+                <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
+                  The pitch itself — our slide: “A valid Modbus command can still be unauthorised”
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
