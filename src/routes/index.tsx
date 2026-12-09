@@ -1,23 +1,173 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Winning HackSecure 2026 — My Hackathon Story" },
+      { name: "description", content: "How we won the HackSecure Innovation Challenge at the Africa Cybersecurity Indaba, sponsored by Absa." },
+      { property: "og:title", content: "Winning HackSecure 2026" },
+      { property: "og:description", content: "My story of winning the HackSecure cybersecurity hackathon." },
+      { property: "og:type", content: "article" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+// Fill these in once available.
+const PROJECT = {
+  name: "Project name coming soon",
+  summary: "A short description of the winning solution will go here.",
+  repoUrl: "",
+  liveUrl: "",
+};
+const PHOTOS: { src: string; caption: string }[] = [];
+
+const timeline = [
+  { tag: "Phase 01", title: "Registration", body: "Signed up for HackSecure, hosted by CyberM8 in partnership with Geekulcha as part of the Africa Cybersecurity Indaba." },
+  { tag: "Phase 02", title: "Two weeks of workshops", body: "Pre-hackathon training on cybersecurity fundamentals, ethical hacking and secure coding sharpened the toolkit before the clock started." },
+  { tag: "Day 1 · 27 Oct", title: "Kickoff & build", body: "Teams formed, the challenge was announced, and we went heads-down — building, testing and checking in with mentors through the day." },
+  { tag: "Day 2 · 28 Oct", title: "Submit, pitch, win", body: "Final submission, a pitch in front of the judges, and then prize giving — where our project was announced as the winner." },
+];
+
+const sponsors = ["Absa", "UJ SciiS", "SANReN", "City of Tshwane", "CyberM8", "Geekulcha"];
+
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="min-h-screen bg-background text-foreground font-body">
+      <header className="border-b border-border">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 font-mono text-xs uppercase tracking-widest text-muted-foreground">
+          <span><span className="text-primary">●</span> hacksecure://winner</span>
+          <nav className="hidden gap-6 sm:flex">
+            <a href="#about" className="hover:text-primary">About</a>
+            <a href="#journey" className="hover:text-primary">Journey</a>
+            <a href="#project" className="hover:text-primary">Project</a>
+            <a href="#gallery" className="hover:text-primary">Gallery</a>
+          </nav>
+        </div>
+      </header>
+
+      <section className="relative overflow-hidden grid-bg">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+          <p className="font-mono text-sm text-primary">&gt; access granted_</p>
+          <h1 className="mt-6 font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+            We cracked it.<br />
+            <span className="text-primary">HackSecure</span> 2026 winners.
+          </h1>
+          <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
+            The story of two intense days at the HackSecure Innovation Challenge — Africa Cybersecurity Indaba's hackathon — from first idea to first place.
+          </p>
+          <div className="mt-10 flex flex-wrap gap-3 font-mono text-xs">
+            {["27–28 Oct 2026", "South Africa", "Sponsored by Absa", "🏆 1st place"].map((t) => (
+              <span key={t} className="border border-primary/40 bg-primary/10 px-3 py-1.5 text-primary">{t}</span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="border-t border-border">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">01 / The hackathon</p>
+            <h2 className="mt-4 font-display text-4xl sm:text-5xl">What is HackSecure?</h2>
+          </div>
+          <div className="space-y-5 text-muted-foreground">
+            <p>
+              HackSecure is a two-day cybersecurity hackathon run as part of the{" "}
+              <a className="text-primary underline underline-offset-4" href="https://www.cybersecurityindaba.africa/hacksecure/" target="_blank" rel="noreferrer">Africa Cybersecurity Indaba</a>.
+              It brings together security enthusiasts, developers and innovators to build real-world solutions to pressing security challenges — with mentorship, resources and expert guidance along the way.
+            </p>
+            <p>
+              The event is hosted by <strong className="text-foreground">CyberM8</strong> in partnership with <strong className="text-foreground">Geekulcha</strong>, and held in South Africa on 27–28 October 2026.
+            </p>
+            <div className="border-l-2 border-primary bg-card p-5">
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Sponsor spotlight</p>
+              <p className="mt-2 text-foreground">
+                <strong>Absa</strong> was one of the sponsors, backing the challenge and helping drive cybersecurity innovation and skills development across Africa.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-6 pb-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Partners & sponsors</p>
+          <div className="mt-4 grid grid-cols-2 border-l border-t border-border sm:grid-cols-3 lg:grid-cols-6">
+            {sponsors.map((s) => (
+              <div key={s} className={`border-b border-r border-border p-6 text-center font-display text-lg ${s === "Absa" ? "bg-primary text-primary-foreground" : ""}`}>{s}</div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section id="journey" className="border-t border-border bg-card">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">02 / My experience</p>
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl">From kickoff to trophy</h2>
+          <ol className="mt-12 grid gap-px bg-border md:grid-cols-4">
+            {timeline.map((t) => (
+              <li key={t.title} className="bg-card p-6">
+                <p className="font-mono text-xs text-primary">{t.tag}</p>
+                <h3 className="mt-3 font-display text-2xl">{t.title}</h3>
+                <p className="mt-3 text-sm text-muted-foreground">{t.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="project" className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">03 / The winning build</p>
+          <div className="mt-6 border border-border bg-card">
+            <div className="flex items-center gap-2 border-b border-border px-4 py-3 font-mono text-xs text-muted-foreground">
+              <span className="h-2.5 w-2.5 rounded-full bg-destructive" />
+              <span className="h-2.5 w-2.5 rounded-full bg-chart-4" />
+              <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+              <span className="ml-3">~/project</span>
+            </div>
+            <div className="p-8">
+              <h2 className="font-display text-4xl sm:text-5xl">{PROJECT.name}</h2>
+              <p className="mt-4 max-w-2xl text-muted-foreground">{PROJECT.summary}</p>
+              <div className="mt-8 flex flex-wrap gap-3 font-mono text-sm">
+                <LinkBtn href={PROJECT.liveUrl} label="View live app" primary />
+                <LinkBtn href={PROJECT.repoUrl} label="View source code" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gallery" className="border-t border-border bg-card">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <p className="font-mono text-xs uppercase tracking-widest text-primary">04 / Gallery</p>
+          <h2 className="mt-4 font-display text-4xl sm:text-5xl">Moments from the floor</h2>
+          {PHOTOS.length === 0 ? (
+            <p className="mt-10 border border-dashed border-border p-10 text-center font-mono text-sm text-muted-foreground">&gt; photos uploading soon_</p>
+          ) : (
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {PHOTOS.map((p, i) => (
+                <figure key={p.src} className="border border-border bg-background">
+                  <img src={p.src} alt={p.caption} loading={i < 3 ? "eager" : "lazy"} className="aspect-[4/3] w-full object-cover" />
+                  <figcaption className="p-3 font-mono text-xs text-muted-foreground">{p.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+
+      <footer className="border-t border-border">
+        <div className="mx-auto max-w-6xl px-6 py-8 font-mono text-xs text-muted-foreground">
+          HackSecure Innovation Challenge · Africa Cybersecurity Indaba 2026
+        </div>
+      </footer>
+    </main>
   );
+}
+
+function LinkBtn({ href, label, primary }: { href: string; label: string; primary?: boolean }) {
+  const cls = primary
+    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+    : "border border-border hover:border-primary hover:text-primary";
+  if (!href) return <span className={`px-5 py-3 opacity-50 ${cls}`}>{label} · soon</span>;
+  return <a href={href} target="_blank" rel="noreferrer" className={`px-5 py-3 transition-colors ${cls}`}>{label} →</a>;
 }
