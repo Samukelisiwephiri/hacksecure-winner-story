@@ -1,4 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import day1a from "@/assets/day1_coding_outside.jpg.asset.json";
+import day1b from "@/assets/day1_quiet_corner.jpg.asset.json";
+import day1c from "@/assets/day1_partner_building.jpg.asset.json";
+import collage from "@/assets/hackathon_collage.jpg.asset.json";
 import poster from "@/assets/hacksecure_event_poster.png.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -22,7 +26,15 @@ const PROJECT = {
   repoUrl: "",
   liveUrl: "",
 };
-const PHOTOS: { src: string; caption: string }[] = [];
+const PHOTOS: { src: string; caption: string }[] = [
+  { src: collage.url, caption: "Teams, mentors and pitches across both days of HackSecure 2026" },
+];
+
+const day1Photos = [
+  { src: day1a.url, alt: "Coding on a laptop in a quiet spot outside the main hacking room" },
+  { src: day1b.url, alt: "Me and my partner sitting on the floor against the wall, laptops open" },
+  { src: day1c.url, alt: "My partner building on his laptop in the corridor" },
+];
 
 const timeline = [
   { tag: "Phase 01", title: "Registration", body: "Signed up for HackSecure, hosted by CyberM8 in partnership with Geekulcha as part of the Africa Cybersecurity Indaba." },
@@ -119,6 +131,21 @@ function Index() {
               </li>
             ))}
           </ol>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:items-center">
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 1 · Our quiet corner</p>
+              <h3 className="mt-3 font-display text-3xl sm:text-4xl">We found our own room — the floor outside.</h3>
+              <p className="mt-4 text-muted-foreground">
+                I'm very shy, so on the first day my partner and I left the busy main hacking room and set up just outside it. Laptops on our knees, backs against the wall, one shared charger — that quiet corner is where Inkanini RS485 really started coming together. 🫣
+              </p>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              {day1Photos.map((p) => (
+                <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -151,10 +178,10 @@ function Index() {
           {PHOTOS.length === 0 ? (
             <p className="mt-10 border border-dashed border-border p-10 text-center font-mono text-sm text-muted-foreground">&gt; photos uploading soon_</p>
           ) : (
-            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className={`mt-10 grid gap-4 ${PHOTOS.length > 1 ? "sm:grid-cols-2 lg:grid-cols-3" : ""}`}>
               {PHOTOS.map((p, i) => (
                 <figure key={p.src} className="border border-border bg-background">
-                  <img src={p.src} alt={p.caption} loading={i < 3 ? "eager" : "lazy"} className="aspect-[4/3] w-full object-cover" />
+                  <img src={p.src} alt={p.caption} loading={i < 3 ? "eager" : "lazy"} className={`w-full ${PHOTOS.length > 1 ? "aspect-[4/3] object-cover" : ""}`} />
                   <figcaption className="p-3 font-mono text-xs text-muted-foreground">{p.caption}</figcaption>
                 </figure>
               ))}
