@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import poster from "@/assets/hacksecure_event_poster.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -59,7 +60,7 @@ function Index() {
             The story of two intense days at the HackSecure Innovation Challenge — Africa Cybersecurity Indaba's hackathon — from first idea to first place.
           </p>
           <div className="mt-10 flex flex-wrap gap-3 font-mono text-xs">
-            {["27–28 Oct 2026", "South Africa", "Sponsored by Absa", "🏆 1st place"].map((t) => (
+            {["27–28 Oct 2026", "The Galleria", "Sponsored by Absa", "🏆 1st place"].map((t) => (
               <span key={t} className="border border-primary/40 bg-primary/10 px-3 py-1.5 text-primary">{t}</span>
             ))}
           </div>
@@ -79,7 +80,7 @@ function Index() {
               It brings together security enthusiasts, developers and innovators to build real-world solutions to pressing security challenges — with mentorship, resources and expert guidance along the way.
             </p>
             <p>
-              The event is hosted by <strong className="text-foreground">CyberM8</strong> in partnership with <strong className="text-foreground">Geekulcha</strong>, and held in South Africa on 27–28 October 2026.
+              The event is hosted by <strong className="text-foreground">CyberM8</strong> in partnership with <strong className="text-foreground">Geekulcha</strong>, and was held at The Galleria on 27–28 October 2026.
             </p>
             <div className="border-l-2 border-primary bg-card p-5">
               <p className="font-mono text-xs uppercase tracking-widest text-primary">Sponsor spotlight</p>
@@ -88,6 +89,12 @@ function Index() {
               </p>
             </div>
           </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-6 pb-12">
+          <figure className="border border-border">
+            <img src={poster.url} alt="HackSecure Innovation Challenge poster: 27–28 October 2026, The Galleria" width={1600} height={650} loading="lazy" className="w-full" />
+            <figcaption className="border-t border-border p-3 font-mono text-xs text-muted-foreground">Official HackSecure 2026 event poster</figcaption>
+          </figure>
         </div>
         <div className="mx-auto max-w-6xl px-6 pb-20">
           <p className="font-mono text-xs uppercase tracking-widest text-muted-foreground">Partners & sponsors</p>
