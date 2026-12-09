@@ -23,8 +23,9 @@ export const Route = createFileRoute("/")({
 const PROJECT = {
   name: "Inkanini RS485",
   summary: "An inline bare-metal hardware firewall and real-time security dashboard that detects and blocks unauthorized physical command injections on legacy industrial serial lines — protecting SMME manufacturing and cold-storage equipment.",
-  repoUrl: "",
-  liveUrl: "",
+  repoUrl: "https://github.com/Samukelisiwephiri/inkanini-rs485",
+  liveUrl: "https://inkanini-rs485.vercel.app",
+  simUrl: "https://wokwi.com/projects/479096850390703105",
 };
 const PHOTOS: { src: string; caption: string }[] = [
   { src: collage.url, caption: "Teams, mentors and pitches across both days of HackSecure 2026" },
@@ -164,6 +165,7 @@ function Index() {
               <p className="mt-4 max-w-2xl text-muted-foreground">{PROJECT.summary}</p>
               <div className="mt-8 flex flex-wrap gap-3 font-mono text-sm">
                 <LinkBtn href={PROJECT.liveUrl} label="View live app" primary />
+                <LinkBtn href={PROJECT.simUrl} label="Try the simulation" />
                 <LinkBtn href={PROJECT.repoUrl} label="View source code" />
               </div>
             </div>
