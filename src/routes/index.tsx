@@ -16,8 +16,8 @@ export const Route = createFileRoute("/")({
 
 // Fill these in once available.
 const PROJECT = {
-  name: "Project name coming soon",
-  summary: "A short description of the winning solution will go here.",
+  name: "Inkanini RS485",
+  summary: "An inline bare-metal hardware firewall and real-time security dashboard that detects and blocks unauthorized physical command injections on legacy industrial serial lines — protecting SMME manufacturing and cold-storage equipment.",
   repoUrl: "",
   liveUrl: "",
 };
