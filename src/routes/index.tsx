@@ -10,6 +10,9 @@ import day2Panel from "@/assets/day2_absa_panel.png.asset.json";
 import pitchLectern from "@/assets/presentation_lectern.png.asset.json";
 import pitchSpeaking from "@/assets/presentation_speaking.png.asset.json";
 import pitchVideo from "@/assets/presentation_pitch.mp4.asset.json";
+import winnersGroup from "@/assets/winners_group_photo.png.asset.json";
+import winnersFirst from "@/assets/winners_first_place.png.asset.json";
+import winnersTeams from "@/assets/winners_teams_together.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -223,6 +226,34 @@ function Index() {
               <p className="mt-2 font-mono text-xs text-muted-foreground">
                 The pitch itself — our slide: “A valid Modbus command can still be unauthorised”
               </p>
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <p className="font-mono text-xs uppercase tracking-widest text-primary">Day 2 · The announcement</p>
+            <h3 className="mt-3 font-display text-3xl sm:text-4xl">They called our name first.</h3>
+            <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_1.4fr] lg:items-start">
+              <div className="space-y-4 text-muted-foreground">
+                <p>
+                  When the winners were announced and our name came up, we were so happy — and grateful that after all that hard work it actually paid off.
+                </p>
+                <p>
+                  At a cybersecurity hackathon most people go for software cyber-attacks. We came in with something different: a build that bridges the gap between software and hardware. At some point we genuinely thought the judges might not understand it, and that it would be another failed project.
+                </p>
+                <p className="border-l-2 border-primary bg-background p-5 font-mono text-sm text-foreground">
+                  They understood it.
+                </p>
+              </div>
+              <div>
+                <div className="grid gap-3 sm:grid-cols-3">
+                  <img src={winnersGroup.url} alt="Our team on stage with the first-place award board, with the organisers and other teams around us" loading="lazy" className="aspect-[16/9] w-full border border-border object-cover sm:col-span-2" />
+                  <img src={winnersFirst.url} alt="Me and my partner holding the HackSecure 2026 first-place award board" loading="lazy" className="aspect-[3/4] w-full border border-border object-cover sm:row-span-2 sm:aspect-auto sm:h-full" />
+                  <img src={winnersTeams.url} alt="The first-place and second-place teams standing together on stage holding their award boards" loading="lazy" className="aspect-[16/9] w-full border border-border object-cover sm:col-span-2" />
+                </div>
+                <p className="mt-2 font-mono text-xs text-muted-foreground">
+                  First place — the award board, and both winning teams on stage at the prize giving
+                </p>
+              </div>
             </div>
           </div>
         </div>
