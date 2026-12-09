@@ -207,24 +207,22 @@ function Index() {
               </p>
             </div>
             <div>
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-3 gap-3">
                 {pitchPhotos.map((p) => (
                   <img key={p.src} src={p.src} alt={p.alt} loading="lazy" className="aspect-[3/4] w-full border border-border object-cover" />
                 ))}
-              </div>
-              <figure className="mt-3">
                 <video
                   src={pitchVideo.url}
                   poster={pitchLectern.url}
                   controls
                   playsInline
                   preload="none"
-                  className="aspect-[9/16] max-h-[520px] w-full max-w-sm border border-border bg-black object-cover"
+                  className="aspect-[3/4] w-full border border-border bg-black object-cover"
                 />
-                <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
-                  The pitch itself — our slide: “A valid Modbus command can still be unauthorised”
-                </figcaption>
-              </figure>
+              </div>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">
+                The pitch itself — our slide: “A valid Modbus command can still be unauthorised”
+              </p>
             </div>
           </div>
         </div>
