@@ -1,21 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import day1a from "@/assets/day1_coding_outside.jpg.asset.json";
-import day1b from "@/assets/day1_quiet_corner.jpg.asset.json";
-import day1c from "@/assets/day1_partner_building.jpg.asset.json";
-import collage from "@/assets/hackathon_collage.jpg.asset.json";
-import poster from "@/assets/hacksecure_event_poster.png.asset.json";
-import day2Entrance from "@/assets/day2_galleria_entrance.png.asset.json";
-import day2Banner from "@/assets/day2_absa_banner.png.asset.json";
-import day2Panel from "@/assets/day2_absa_panel.png.asset.json";
-import pitchLectern from "@/assets/presentation_lectern.png.asset.json";
-import pitchSpeaking from "@/assets/presentation_speaking.png.asset.json";
-import pitchVideo from "@/assets/presentation_pitch.mp4.asset.json";
-import winnersGroup from "@/assets/winners_group_photo.png.asset.json";
-import winnersFirst from "@/assets/winners_first_place.png.asset.json";
-import winnersTeams from "@/assets/winners_teams_together.webp.asset.json";
-import deskPrizes from "@/assets/lecturer_desk_prizes.png.asset.json";
-import campusBoard from "@/assets/campus_first_place_board.png.asset.json";
-import campusBoardSolo from "@/assets/campus_board_solo.png.asset.json";
+const day1a = { url: "/assets/day1_coding_outside.jpg" };
+const day1b = { url: "/assets/day1_quiet_corner.jpg" };
+const day1c = { url: "/assets/day1_partner_building.jpg" };
+const collage = { url: "/assets/hackathon_collage.jpg" };
+const poster = { url: "/assets/hacksecure_event_poster.png" };
+const day2Entrance = { url: "/assets/day2_galleria_entrance.png" };
+const day2Banner = { url: "/assets/day2_absa_banner.png" };
+const day2Panel = { url: "/assets/day2_absa_panel.png" };
+const pitchLectern = { url: "/assets/presentation_lectern.png" };
+const pitchSpeaking = { url: "/assets/presentation_speaking.png" };
+const pitchVideo = { url: "/assets/presentation_pitch.mp4" };
+const winnersGroup = { url: "/assets/winners_group_photo.png" };
+const winnersFirst = { url: "/assets/winners_first_place.png" };
+const winnersTeams = { url: "/assets/winners_teams_together.webp" };
+const deskPrizes = { url: "/assets/lecturer_desk_prizes.png" };
+const campusBoard = { url: "/assets/campus_first_place_board.png" };
+const campusBoardSolo = { url: "/assets/campus_board_solo.png" };
 
 export const Route = createFileRoute("/")({
   head: () => ({
